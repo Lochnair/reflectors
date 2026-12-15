@@ -12,7 +12,9 @@ In this repo, `nodes/` has the reflectors people run and share themselves. `publ
 
 If you have a server with a stable connection, I'd love to have it on the list. IRTT is the most useful, and [irtt-rs](https://github.com/Lochnair/irtt-rs) and the original [irtt](https://github.com/heistp/irtt) both work as the server. Please only add servers you run yourself, or where the owner is fine with it. The addresses will be public, and routers will be sending them a few small packets a second around the clock.
 
-Make a file called `nodes/<your GitHub username>/<name>.toml`, pick whatever name you like, and open a pull request. Start from the example that looks most like your server.
+The easiest way is to [start a new file on GitHub](https://github.com/Lochnair/reflectors/new/master?filename=nodes/YOUR-USERNAME/my-server.toml&value=country%20%3D%20%22NL%22%0Acity%20%3D%20%22Amsterdam%22%0A%0A%23%20Keep%20the%20endpoints%20your%20server%20answers%20on%20and%20delete%20the%20rest.%0A%5B%5Bendpoints%5D%5D%0Aprotocol%20%3D%20%22irtt%22%0Aendpoint%20%3D%20%22192.0.2.10%3A2112%22%0A%0A%5B%5Bendpoints%5D%5D%0Aprotocol%20%3D%20%22irtt%22%0Aendpoint%20%3D%20%22%5B2001%3Adb8%3A%3A10%5D%3A2112%22%0A%0A%5B%5Bendpoints%5D%5D%0Aprotocol%20%3D%20%22icmp-timestamps%22%0Aendpoint%20%3D%20%22192.0.2.10%22%0A%0A%5B%5Bendpoints%5D%5D%0Aprotocol%20%3D%20%22icmp-echo%22%0Aendpoint%20%3D%20%22192.0.2.10%22%0A). It comes filled in with an example, so change the username, name, location and addresses to yours, and open a pull request.
+
+You can also make `nodes/<your GitHub username>/<name>.toml` yourself. Here are some examples to start from.
 
 A server with IPv4 and IPv6 that answers everything:
 
