@@ -1,6 +1,0 @@
-name = "Comodo"
-anycast = true
-
-[[endpoints]]
-protocol = "icmp-echo"
-endpoint = "8.26.56.26"
