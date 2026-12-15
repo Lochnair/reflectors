@@ -1,0 +1,18 @@
+country = "NO"
+city = "Sandefjord"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "45.88.200.182:2112"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2a0f:6287:20::1]:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "45.88.200.182"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "45.88.200.182"
