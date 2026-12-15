@@ -1,0 +1,106 @@
+# Temporary: measures which GitHub-hosted runners can send ICMP echo,
+# ICMP timestamps, IRTT and IPv6. Removed once the probe design is settled.
+name: Runner capabilities
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FPING_VERSION: "5.5"
+  FPING_SHA256: 15c4e32b6c55ff105bafe03e8c91c7ca1b2eda31bf9a7127326bb87887ee18fe
+  IRTT_VERSION: 0.11.0
+
+jobs:
+  tools:
+    name: Tools (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            irtt_sha256: 9c156367392f943c3481ff7d2eb24ec82e3b1c24d425b161bd62530f7825da04
+          - runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            irtt_sha256: 672e384abdc9038287b1e13fa5d38d57f710ae12989b7facf9578e952810db55
+    steps:
+      - name: Fetch and build
+        env:
+          TARGET: ${{ matrix.target }}
+          IRTT_SHA256: ${{ matrix.irtt_sha256 }}
+        run: |
+          curl -fsSLo fping.tar.gz "https://github.com/schweikert/fping/releases/download/v$FPING_VERSION/fping-$FPING_VERSION.tar.gz"
+          curl -fsSLo irtt.tar.xz "https://github.com/Lochnair/irtt-rs/releases/download/irtt-rs/v$IRTT_VERSION/irtt-rs-$TARGET.tar.xz"
+          sha256sum -c <<< "$FPING_SHA256  fping.tar.gz"
+          sha256sum -c <<< "$IRTT_SHA256  irtt.tar.xz"
+          mkdir fping irtt tools
+          tar -xf fping.tar.gz -C fping --strip-components=1
+          tar -xf irtt.tar.xz -C irtt --strip-components=1
+          (cd fping && ./configure --quiet && make -s -j"$(nproc)")
+          cp fping/src/fping irtt/irtt-client tools/
+          tools/fping --version
+          tools/irtt-client --version
+          tar -cf tools.tar tools
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tools-${{ matrix.runner }}
+          path: tools.tar
+          retention-days: 1
+
+  probe:
+    name: Probe (${{ matrix.runner }}, ${{ matrix.n }})
+    needs: tools
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tools-${{ matrix.runner }}
+      - name: Probe
+        env:
+          RUNNER_LABEL: ${{ matrix.runner }}
+          N: ${{ matrix.n }}
+        run: |
+          tar -xf tools.tar
+          spike/probe.sh "$RUNNER_LABEL" tools/fping tools/irtt-client | tee "result-$RUNNER_LABEL-$N.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-${{ matrix.runner }}-${{ matrix.n }}
+          path: result-*.json
+
+  report:
+    name: Report
+    needs: probe
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: result-*
+          merge-multiple: true
+      - name: Summarize
+        run: |
+          {
+            echo '| Runner | Cloud | Jobs | Echo | Timestamps | IRTT | IPv6 |'
+            echo '|---|---|---|---|---|---|---|'
+            jq -sr 'def answered: [.[]? | select(. > 0)] | length >= 2;
+              group_by([.label, .cloud])[] |
+              [.[0].label, .[0].cloud, length,
+               (map(select(.echo | answered)) | length),
+               (map(select(.timestamps | answered)) | length),
+               (map(select((.irtt.one_way // 0) > 0)) | length),
+               (map(select(.ipv6)) | length)] | "| " + (map(tostring) | join(" | ")) + " |"' result-*.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
