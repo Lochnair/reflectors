@@ -75,7 +75,7 @@ endpoint = "192.0.2.50:2112"
 
 ## If your server goes down
 
-It's left out of the lists until it's back, so you don't have to do anything. If it stays down for two weeks, I'll open an issue to check whether it's gone for good.
+You don't have to do anything. The website shows when a server stopped answering, but it stays in the lists, since my test server might just have a bad route to it. If it doesn't answer for two weeks, an issue gets opened to check whether it's gone for good.
 
 ## Removing a reflector
 
