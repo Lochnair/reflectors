@@ -1,0 +1,9 @@
+anycast = true
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "149.112.112.112"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "149.112.112.112"
