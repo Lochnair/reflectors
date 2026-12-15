@@ -4,9 +4,9 @@ A community list of IRTT and ICMP reflectors, for tools like [unRAVEL](https://g
 
 ## Using the list
 
-I'm working on a website where you can pick countries, protocols and IPv4 or IPv6, and get a list in the format you need. Until that's up, browse the files here and copy what you want into your config. The `[[endpoints]]` fields are the same ones unRAVEL uses for `[[reflectors.entries]]`.
+Pick the countries, protocols and address types you want on [the website](https://reflector-list-m7kel.bunny.run/), and it gives you a list for unRAVEL or sqm-autorate, along with a link your router can download it from. It also shows which reflectors are up.
 
-`nodes/` has the reflectors people run and share themselves. `public/` has well-known anycast services, like Quad9, that happen to answer pings.
+In this repo, `nodes/` has the reflectors people run and share themselves. `public/` has well-known anycast services, like Quad9, that happen to answer pings.
 
 ## Adding a reflector
 
