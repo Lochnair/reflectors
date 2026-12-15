@@ -1,0 +1,5 @@
+anycast = true
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "109.224.229.159:2999"
