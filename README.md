@@ -4,7 +4,7 @@ A community list of IRTT and ICMP reflectors, for tools like [unRAVEL](https://g
 
 ## Using the list
 
-Pick the countries, protocols and address types you want on [the website](https://reflector-list-m7kel.bunny.run/), and it gives you a list for unRAVEL or sqm-autorate, along with a link your router can download it from. It also shows which reflectors are up.
+Pick the countries, protocols and address types you want on [the website](https://reflectors.lochnair.net/), and it gives you a list for unRAVEL or sqm-autorate, along with a link your router can download it from. It also shows which reflectors are up.
 
 In this repo, `nodes/` has the reflectors people run and share themselves. `public/` has well-known anycast services, like Quad9, that happen to answer pings.
 
