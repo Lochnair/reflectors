@@ -1,0 +1,10 @@
+name = "CleanBrowsing"
+anycast = true
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "185.228.168.9"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "185.228.168.9"

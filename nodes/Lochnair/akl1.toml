@@ -1,0 +1,10 @@
+country = "NZ"
+city = "Auckland"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "194.5.147.94:3501"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2401:8360:e:27::1a]:3501"

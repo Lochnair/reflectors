@@ -1,0 +1,17 @@
+country = "GB"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "81.92.194.81:2112"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2a0c:b840:2:2bc::a]:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "81.92.194.81"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "81.92.194.81"

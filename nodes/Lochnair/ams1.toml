@@ -1,0 +1,18 @@
+country = "NL"
+city = "Amsterdam"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "109.205.214.114:2112"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2a0f:ca80:1100:24::a]:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "109.205.214.114"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "109.205.214.114"

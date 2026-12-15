@@ -1,0 +1,10 @@
+name = "DNS.SB"
+anycast = true
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "185.222.222.222"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "185.222.222.222"

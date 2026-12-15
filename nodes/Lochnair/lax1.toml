@@ -1,0 +1,14 @@
+country = "US"
+city = "Los Angeles"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "173.254.219.25:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "173.254.219.25"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "173.254.219.25"

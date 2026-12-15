@@ -1,0 +1,10 @@
+country = "HK"
+city = "Hong Kong"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "103.73.67.112:12701"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2406:ef80:1:5527::175]:12701"

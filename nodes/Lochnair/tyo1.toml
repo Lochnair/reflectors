@@ -1,0 +1,10 @@
+country = "JP"
+city = "Tokyo"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "43.230.163.210:13201"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "[2406:cb42:0:1025::107a]:13201"

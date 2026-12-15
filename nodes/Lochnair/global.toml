@@ -1,0 +1,13 @@
+anycast = true
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "109.224.229.159:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "109.224.229.159"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "109.224.229.159"

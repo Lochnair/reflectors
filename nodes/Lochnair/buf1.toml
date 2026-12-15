@@ -1,0 +1,14 @@
+country = "US"
+city = "Buffalo"
+
+[[endpoints]]
+protocol = "irtt"
+endpoint = "172.245.163.175:2112"
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "172.245.163.175"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "172.245.163.175"

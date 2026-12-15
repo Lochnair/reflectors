@@ -1,0 +1,10 @@
+name = "Quad9"
+anycast = true
+
+[[endpoints]]
+protocol = "icmp-timestamps"
+endpoint = "9.9.9.9"
+
+[[endpoints]]
+protocol = "icmp-echo"
+endpoint = "9.9.9.9"
