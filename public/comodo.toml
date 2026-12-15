@@ -2,9 +2,5 @@ name = "Comodo"
 anycast = true
 
 [[endpoints]]
-protocol = "icmp-timestamps"
-endpoint = "8.26.56.26"
-
-[[endpoints]]
 protocol = "icmp-echo"
 endpoint = "8.26.56.26"
